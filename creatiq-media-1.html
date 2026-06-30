@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creatiq Media — Connecting Creators With Elite Creative Talent</title>
+<meta name="description" content="Creatiq Media connects creators, brands, editors, and influencers through a professional creative network built for modern content.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#08090a;
+    --charcoal:#16181b;
+    --charcoal-2:#1f2226;
+    --gold:#c9a35e;
+    --gold-bright:#e9c98a;
+    --white:#f6f4ef;
+    --muted:#9a9d a3;
+    --muted:#9ba0a6;
+    --line: rgba(246,244,239,0.10);
+    --glass: rgba(255,255,255,0.04);
+    --radius:14px;
+    --maxw:1240px;
+    --ease:cubic-bezier(.16,.8,.24,1);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--black);
+    color:var(--white);
+    font-family:'Inter',sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--gold); color:var(--black);}
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  img{max-width:100%; display:block;}
+  button{font-family:inherit; cursor:pointer; border:none; background:none; color:inherit;}
+  input,select,textarea{font-family:inherit;}
+
+  h1,h2,h3,h4{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+    line-height:1.08;
+  }
+
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.72rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:18px; height:1px;
+    background:var(--gold);
+    display:inline-block;
+  }
+
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+  section{position:relative; padding:120px 0;}
+  @media(max-width:720px){section{padding:80px 0;}}
+
+  .section-head{max-width:680px; margin-bottom:64px;}
+  .section-head h2{font-size:clamp(2rem,4.4vw,3.2rem); margin-top:18px;}
+  .section-head p{color:var(--muted); font-size:1.05rem; margin-top:18px; max-width:560px;}
+
+  /* ---------- Reveal ---------- */
+  .reveal{opacity:0; transform:translateY(28px); transition:opacity .9s var(--ease), transform .9s var(--ease);}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---------- Noise / grain ---------- */
+  .grain{
+    position:fixed; inset:0; pointer-events:none; z-index:2; opacity:0.035; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- Navbar ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    padding:20px 0;
+    transition:background .4s var(--ease), border-color .4s var(--ease), padding .4s var(--ease);
+    border-bottom:1px solid transparent;
+  }
+  header.scrolled{
+    background:rgba(8,9,10,0.78);
+    backdrop-filter:blur(16px) saturate(140%);
+    -webkit-backdrop-filter:blur(16px) saturate(140%);
+    border-bottom-color:var(--line);
+    padding:14px 0;
+  }
+  nav{display:flex; align-items:center; justify-content:space-between;}
+  .logo{
+    font-family:'Fraunces',serif; font-size:1.3rem; font-weight:500; letter-spacing:0.01em;
+    display:flex; align-items:center; gap:10px;
+  }
+  .logo .mark{
+    width:9px;height:9px;border-radius:50%;
+    background:var(--gold);
+    box-shadow:0 0 14px 2px rgba(201,163,94,0.7);
+  }
+  .nav-links{display:flex; gap:36px; font-size:0.88rem; color:var(--muted);}
+  .nav-links a{transition:color .25s;}
+  .nav-links a:hover{color:var(--white);}
+  .nav-cta{display:flex; gap:14px; align-items:center;}
+  .burger{display:none; flex-direction:column; gap:5px; width:24px;}
+  .burger span{height:1px; background:var(--white); width:100%; display:block;}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:14px 28px; border-radius:999px; font-size:0.88rem; font-weight:500;
+    letter-spacing:0.01em;
+    transition:transform .35s var(--ease), box-shadow .35s var(--ease), background .35s, border-color .35s, color .35s;
+    white-space:nowrap;
+  }
+  .btn-gold{
+    background:linear-gradient(135deg, var(--gold-bright), var(--gold));
+    color:var(--black);
+    box-shadow:0 0 0 0 rgba(201,163,94,0.5);
+  }
+  .btn-gold:hover{transform:translateY(-2px); box-shadow:0 10px 30px -8px rgba(201,163,94,0.55);}
+  .btn-ghost{
+    border:1px solid var(--line);
+    color:var(--white);
+    background:var(--glass);
+    backdrop-filter:blur(8px);
+  }
+  .btn-ghost:hover{border-color:var(--gold); transform:translateY(-2px);}
+  .btn-sm{padding:10px 20px; font-size:0.8rem;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:100svh; display:flex; align-items:center; position:relative;
+    padding-top:140px; padding-bottom:80px;
+    overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute; inset:0; z-index:0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 0%, rgba(201,163,94,0.16), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 85% 30%, rgba(201,163,94,0.08), transparent 60%),
+      var(--black);
+  }
+  .hero-grid{
+    position:absolute; inset:0; z-index:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:64px 64px;
+    -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 30%, black, transparent 75%);
+    mask-image:radial-gradient(ellipse 70% 60% at 50% 30%, black, transparent 75%);
+    opacity:0.5;
+  }
+  /* signature pulse line */
+  .pulse-line{
+    position:absolute; left:0; right:0; top:62%; height:1px; z-index:1;
+    background:linear-gradient(90deg, transparent, rgba(201,163,94,0.5) 30%, rgba(201,163,94,0.5) 70%, transparent);
+  }
+  .pulse-line::after{
+    content:''; position:absolute; top:50%; left:-6px; width:12px; height:12px; border-radius:50%;
+    background:var(--gold-bright); transform:translateY(-50%);
+    box-shadow:0 0 22px 4px rgba(233,201,138,0.8);
+    animation:travel 7s linear infinite;
+  }
+  @keyframes travel{
+    0%{left:-2%;}
+    100%{left:102%;}
+  }
+  .hero-content{position:relative; z-index:3; max-width:920px;}
+  .hero h1{
+    font-size:clamp(2.6rem,7vw,5.6rem);
+    font-weight:500;
+  }
+  .hero h1 em{
+    font-style:italic; color:var(--gold);
+  }
+  .hero p.sub{
+    margin-top:26px; color:var(--muted); font-size:1.15rem; max-width:600px;
+  }
+  .hero-actions{display:flex; gap:16px; margin-top:42px; flex-wrap:wrap;}
+  .hero-tagline{
+    margin-top:20px; font-family:'JetBrains Mono',monospace; font-size:0.78rem; letter-spacing:0.08em; color:var(--gold); opacity:0.85;
+  }
+  .hero-trust{
+    margin-top:72px; display:flex; gap:48px; flex-wrap:wrap; padding-top:32px; border-top:1px solid var(--line);
+  }
+  .hero-trust div{font-family:'JetBrains Mono',monospace;}
+  .hero-trust .num{font-size:1.6rem; color:var(--white); font-family:'Fraunces',serif; font-weight:500;}
+  .hero-trust .lbl{font-size:0.72rem; color:var(--muted); letter-spacing:0.06em; text-transform:uppercase; margin-top:4px;}
+
+  /* floating chip */
+  .float-chip{
+    position:absolute; z-index:2; padding:10px 16px; border-radius:999px;
+    background:var(--glass); border:1px solid var(--line); backdrop-filter:blur(10px);
+    font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--muted);
+    animation:floaty 6s ease-in-out infinite;
+  }
+  @keyframes floaty{0%,100%{transform:translateY(0);}50%{transform:translateY(-14px);}}
+  .chip-1{top:18%; right:8%; animation-delay:0.2s;}
+  .chip-2{top:40%; right:2%; animation-delay:1.4s;}
+  @media(max-width:900px){.float-chip{display:none;}}
+
+  /* ---------- Glass card base ---------- */
+  .card{
+    background:var(--glass);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    transition:transform .4s var(--ease), border-color .4s var(--ease), background .4s var(--ease);
+  }
+  .card:hover{transform:translateY(-6px); border-color:rgba(201,163,94,0.4); background:rgba(255,255,255,0.06);}
+
+  /* ---------- Services ---------- */
+  .services-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;
+  }
+  @media(max-width:980px){.services-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:560px){.services-grid{grid-template-columns:1fr;}}
+  .service-card{
+    background:var(--charcoal); padding:38px 28px; position:relative;
+    transition:background .35s var(--ease);
+  }
+  .service-card:hover{background:var(--charcoal-2);}
+  .service-card .si{
+    font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--gold); letter-spacing:0.1em;
+  }
+  .service-card h3{
+    font-family:'Inter',sans-serif; font-weight:600; font-size:1.05rem; margin-top:18px; color:var(--white);
+  }
+  .service-card p{color:var(--muted); font-size:0.88rem; margin-top:10px;}
+
+  /* ---------- Why choose ---------- */
+  .why-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  @media(max-width:900px){.why-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:560px){.why-grid{grid-template-columns:1fr;}}
+  .why-card{padding:32px 26px;}
+  .why-icon{
+    width:42px; height:42px; border-radius:10px; display:flex; align-items:center; justify-content:center;
+    background:rgba(201,163,94,0.1); border:1px solid rgba(201,163,94,0.3); color:var(--gold); margin-bottom:18px;
+  }
+  .why-card h3{font-size:1.05rem; font-family:'Inter',sans-serif; font-weight:600; color:var(--white);}
+  .why-card p{color:var(--muted); font-size:0.88rem; margin-top:8px;}
+
+  /* ---------- Founder ---------- */
+  .founder-card{
+    display:grid; grid-template-columns:200px 1fr; gap:40px; align-items:center;
+    padding:40px; position:relative;
+  }
+  @media(max-width:700px){.founder-card{grid-template-columns:1fr; text-align:center; padding:32px 26px;}}
+  .founder-avatar{
+    width:160px; height:160px; border-radius:50%; margin:0 auto;
+    background:linear-gradient(135deg, var(--gold-bright), #6b562f);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-size:3rem; font-weight:600; color:var(--black);
+    border:1px solid rgba(201,163,94,0.4);
+    position:relative;
+  }
+  .founder-avatar::after{
+    content:''; position:absolute; inset:-6px; border-radius:50%; border:1px solid rgba(201,163,94,0.25);
+  }
+  .founder-info .eyebrow{margin-bottom:10px;}
+  .founder-info h3{font-size:1.6rem; margin-bottom:4px;}
+  .founder-info .handle{font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--muted); margin-bottom:16px;}
+  .founder-info p.bio{color:var(--muted); font-size:0.92rem; max-width:520px;}
+  .founder-tags{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;}
+  @media(max-width:700px){.founder-tags{justify-content:center;}}
+  .founder-tag{
+    font-family:'JetBrains Mono',monospace; font-size:0.7rem; letter-spacing:0.04em; color:var(--gold);
+    border:1px solid rgba(201,163,94,0.3); background:rgba(201,163,94,0.08);
+    padding:6px 12px; border-radius:999px;
+  }
+  .founder-links{display:flex; gap:12px; margin-top:22px; flex-wrap:wrap;}
+  @media(max-width:700px){.founder-links{justify-content:center;}}
+  .founder-links a{
+    display:inline-flex; align-items:center; gap:8px; padding:9px 16px; border-radius:999px;
+    border:1px solid var(--line); font-size:0.8rem; color:var(--white); transition:border-color .25s, transform .25s;
+  }
+  .founder-links a:hover{border-color:var(--gold); transform:translateY(-2px);}
+
+  /* ---------- IRL Clients ---------- */
+  .clients-grid{display:grid; grid-template-columns:repeat(6,1fr); gap:18px;}
+  @media(max-width:900px){.clients-grid{grid-template-columns:repeat(3,1fr);}}
+  @media(max-width:520px){.clients-grid{grid-template-columns:repeat(2,1fr);}}
+  .client-tile{padding:24px 16px; text-align:center;}
+  .client-avatar{
+    width:54px; height:54px; border-radius:50%; margin:0 auto 12px;
+    background:linear-gradient(135deg,#2a2d31,#16181b);
+    border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-weight:600; color:var(--gold); font-size:1.1rem;
+  }
+  .client-tile .cn{font-size:0.78rem; color:var(--white); font-weight:500;}
+  .client-tile .ct{font-size:0.68rem; color:var(--muted); margin-top:3px;}
+
+  /* ---------- Stats ---------- */
+  .stats-section{background:var(--charcoal); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .stats-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;}
+  @media(max-width:760px){.stats-grid{grid-template-columns:repeat(2,1fr);}}
+  .stat{background:var(--black); padding:42px 24px; text-align:center;}
+  .stat .n{font-family:'Fraunces',serif; font-size:clamp(2.2rem,4vw,3rem); color:var(--gold); font-weight:500;}
+  .stat .l{margin-top:8px; font-size:0.78rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--muted);}
+  .stats-note{
+    margin-top:24px; text-align:center; font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--muted);
+    border:1px dashed var(--line); padding:14px 18px; border-radius:10px; max-width:680px; margin-inline:auto;
+  }
+
+  /* ---------- Portfolio ---------- */
+  .portfolio-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  @media(max-width:900px){.portfolio-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:600px){.portfolio-grid{grid-template-columns:1fr;}}
+  .pf-card{overflow:hidden; display:block; color:inherit;}
+  .pf-thumb{
+    height:200px; position:relative; overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(135deg,#1d1f23,#0d0e10);
+  }
+  .pf-thumb::before{
+    content:''; position:absolute; inset:0;
+    background:radial-gradient(circle at 30% 20%, rgba(201,163,94,0.18), transparent 60%);
+  }
+  .pf-thumb span{
+    font-family:'JetBrains Mono',monospace; font-size:0.68rem; letter-spacing:0.12em; color:rgba(246,244,239,0.4);
+    text-transform:uppercase; z-index:1;
+  }
+  .pf-thumb::after{
+    content:'View →'; position:absolute; bottom:14px; right:16px; z-index:1;
+    font-family:'JetBrains Mono',monospace; font-size:0.66rem; color:var(--gold);
+    opacity:0; transform:translateX(-6px); transition:opacity .3s var(--ease), transform .3s var(--ease);
+  }
+  .pf-card:hover .pf-thumb::after{opacity:1; transform:translateX(0);}
+  .pf-body{padding:22px 24px;}
+  .pf-tag{font-family:'JetBrains Mono',monospace; font-size:0.66rem; color:var(--gold); letter-spacing:0.1em; text-transform:uppercase;}
+  .pf-body h3{font-family:'Inter',sans-serif; font-weight:600; font-size:1rem; margin-top:8px; color:var(--white);}
+  .pf-body p{color:var(--muted); font-size:0.84rem; margin-top:6px;}
+
+  /* ---------- Testimonials ---------- */
+  .test-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  @media(max-width:900px){.test-grid{grid-template-columns:1fr;}}
+  .test-card{padding:30px 26px; position:relative;}
+  .test-label{
+    position:absolute; top:18px; right:18px; font-family:'JetBrains Mono',monospace; font-size:0.6rem;
+    color:var(--black); background:var(--gold); padding:4px 9px; border-radius:999px; letter-spacing:0.06em;
+  }
+  .stars{color:var(--gold); font-size:0.9rem; letter-spacing:2px;}
+  .test-card p.quote{margin-top:14px; color:var(--white); font-size:0.94rem; line-height:1.65;}
+  .test-who{margin-top:20px; display:flex; align-items:center; gap:12px;}
+  .avatar{width:38px;height:38px;border-radius:50%; background:linear-gradient(135deg,var(--gold),#7a6234); display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif; color:var(--black); font-weight:600; font-size:0.9rem;}
+  .test-who .nm{font-size:0.86rem; font-weight:600;}
+  .test-who .rl{font-size:0.74rem; color:var(--muted);}
+
+  /* ---------- Forms ---------- */
+  .forms-wrap{display:grid; grid-template-columns:1fr 1fr; gap:28px;}
+  @media(max-width:900px){.forms-wrap{grid-template-columns:1fr;}}
+  .form-card{padding:36px 32px;}
+  .form-card .eyebrow{margin-bottom:10px;}
+  .form-card h3{font-size:1.5rem; margin-bottom:6px;}
+  .form-card .desc{color:var(--muted); font-size:0.88rem; margin-bottom:28px;}
+  .field{margin-bottom:18px;}
+  .field label{
+    display:block; font-size:0.74rem; letter-spacing:0.05em; text-transform:uppercase; color:var(--muted); margin-bottom:8px;
+    font-family:'JetBrains Mono',monospace;
+  }
+  .field input, .field select{
+    width:100%; padding:13px 14px; background:rgba(255,255,255,0.03); border:1px solid var(--line);
+    border-radius:8px; color:var(--white); font-size:0.92rem; transition:border-color .25s, background .25s;
+  }
+  .field input::placeholder{color:#5d6166;}
+  .field input:focus, .field select:focus{outline:none; border-color:var(--gold); background:rgba(255,255,255,0.05);}
+  .field select{appearance:none; -webkit-appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0L5 6L10 0' fill='none' stroke='%23c9a35e'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 14px center;}
+  .row-2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  @media(max-width:480px){.row-2{grid-template-columns:1fr;}}
+  .form-card .btn{width:100%; margin-top:8px;}
+  .form-success{
+    display:none; align-items:center; gap:10px; margin-top:16px; padding:12px 16px;
+    border:1px solid rgba(201,163,94,0.4); border-radius:8px; font-size:0.84rem; color:var(--gold);
+    background:rgba(201,163,94,0.08);
+  }
+  .form-success.show{display:flex;}
+
+  /* ---------- Global network ---------- */
+  .network-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:22px;}
+  @media(max-width:900px){.network-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:560px){.network-grid{grid-template-columns:1fr;}}
+  .network-card{padding:30px 24px; text-align:center;}
+  .network-card .n{font-family:'Fraunces',serif; font-size:1.6rem; color:var(--gold);}
+  .network-card .t{font-size:0.84rem; color:var(--white); margin-top:6px; font-weight:500;}
+  .network-card .d{font-size:0.78rem; color:var(--muted); margin-top:6px;}
+
+  /* ---------- Contact / social ---------- */
+  .social-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  @media(max-width:760px){.social-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:480px){.social-grid{grid-template-columns:1fr;}}
+  .social-card{
+    display:flex; align-items:center; gap:14px; padding:20px 22px;
+  }
+  .social-icon{
+    width:38px;height:38px;border-radius:9px; display:flex; align-items:center; justify-content:center;
+    background:rgba(201,163,94,0.1); border:1px solid rgba(201,163,94,0.25); color:var(--gold); flex-shrink:0;
+  }
+  .social-card .sn{font-size:0.92rem; font-weight:600;}
+  .social-card .sh{font-size:0.74rem; color:var(--muted); margin-top:2px;}
+
+  /* ---------- FAQ ---------- */
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-q{
+    display:flex; align-items:center; justify-content:space-between; padding:24px 4px; cursor:pointer;
+    font-size:1rem; font-weight:500;
+  }
+  .faq-q .plus{color:var(--gold); font-size:1.2rem; transition:transform .3s var(--ease); font-family:'JetBrains Mono',monospace;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0; overflow:hidden; transition:max-height .4s var(--ease);}
+  .faq-a p{padding:0 4px 24px; color:var(--muted); font-size:0.92rem; max-width:680px;}
+
+  /* ---------- CTA banner ---------- */
+  .cta-banner{
+    border-radius:24px; border:1px solid rgba(201,163,94,0.3);
+    background:linear-gradient(135deg, rgba(201,163,94,0.12), rgba(201,163,94,0.02));
+    padding:64px 48px; text-align:center; position:relative; overflow:hidden;
+  }
+  .cta-banner h2{font-size:clamp(1.8rem,4vw,2.6rem);}
+  .cta-banner p{color:var(--muted); margin-top:14px; max-width:520px; margin-inline:auto;}
+  .cta-actions{display:flex; gap:16px; justify-content:center; margin-top:32px; flex-wrap:wrap;}
+
+  /* ---------- Footer ---------- */
+  footer{border-top:1px solid var(--line); padding:64px 0 32px;}
+  .footer-top{display:flex; justify-content:space-between; gap:40px; flex-wrap:wrap; padding-bottom:48px; border-bottom:1px solid var(--line);}
+  .footer-brand .logo{margin-bottom:14px;}
+  .footer-brand p{color:var(--muted); font-size:0.86rem; max-width:300px;}
+  .footer-cols{display:flex; gap:64px; flex-wrap:wrap;}
+  .footer-col h4{font-family:'JetBrains Mono',monospace; font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold); margin-bottom:16px;}
+  .footer-col a{display:block; color:var(--muted); font-size:0.86rem; margin-bottom:12px; transition:color .25s;}
+  .footer-col a:hover{color:var(--white);}
+  .footer-bottom{display:flex; justify-content:space-between; align-items:center; padding-top:28px; flex-wrap:wrap; gap:14px;}
+  .footer-bottom p{font-size:0.78rem; color:var(--muted);}
+  .footer-socials{display:flex; gap:14px;}
+  .footer-socials a{
+    width:34px;height:34px;border-radius:50%; border:1px solid var(--line); display:flex; align-items:center; justify-content:center;
+    color:var(--muted); transition:border-color .25s, color .25s;
+  }
+  .footer-socials a:hover{border-color:var(--gold); color:var(--gold);}
+
+  /* scroll-to-top */
+  .totop{
+    position:fixed; bottom:28px; right:28px; z-index:40; width:46px; height:46px; border-radius:50%;
+    background:var(--gold); color:var(--black); display:flex; align-items:center; justify-content:center;
+    opacity:0; pointer-events:none; transform:translateY(10px);
+    transition:opacity .3s, transform .3s;
+  }
+  .totop.show{opacity:1; pointer-events:auto; transform:translateY(0);}
+
+  /* mobile nav */
+  @media(max-width:880px){
+    .nav-links{display:none;}
+    .burger{display:flex;}
+    .nav-cta .btn-ghost{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header id="siteHeader">
+  <nav class="wrap">
+    <a href="#top" class="logo"><span class="mark"></span>Creatiq Media</a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#founder">Founder</a>
+      <a href="#editors">For Editors</a>
+      <a href="#clients">For Brands</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#clients" class="btn btn-ghost btn-sm">Hire an Editor</a>
+      <a href="#editors" class="btn btn-gold btn-sm">Apply as Editor</a>
+      <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="pulse-line"></div>
+  <div class="float-chip chip-1">● Editors online: matching</div>
+  <div class="float-chip chip-2">◆ Avg. turnaround: 48h</div>
+
+  <div class="wrap hero-content">
+    <span class="eyebrow reveal">The Creative Network</span>
+    <h1 class="reveal" style="transition-delay:.08s">Build Faster. Create Better.<br><em>Scale Smarter.</em></h1>
+    <p class="sub reveal" style="transition-delay:.16s">Creatiq Media connects creators, brands, editors, and influencers through a professional creative network built for modern content.</p>
+    <div class="hero-actions reveal" style="transition-delay:.24s">
+      <a href="#clients" class="btn btn-gold">Hire an Editor</a>
+      <a href="#editors" class="btn btn-ghost">Apply as an Editor</a>
+    </div>
+    <p class="hero-tagline reveal" style="transition-delay:.3s">// CONNECTING CREATORS WITH ELITE CREATIVE TALENT</p>
+
+    <div class="hero-trust reveal" style="transition-delay:.36s">
+      <div><div class="num">100+</div><div class="lbl">Creative Pros</div></div>
+      <div><div class="num">20+</div><div class="lbl">Countries</div></div>
+      <div><div class="num">500+</div><div class="lbl">Projects</div></div>
+      <div><div class="num">24/7</div><div class="lbl">Support</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Services</span>
+      <h2>One network. Every<br>creative discipline.</h2>
+      <p>From raw footage to a finished, scroll-stopping upload — Creatiq Media's vetted specialists cover the full content pipeline.</p>
+    </div>
+
+    <div class="services-grid reveal">
+      <div class="service-card"><div class="si">01</div><h3>YouTube Video Editing</h3><p>Long-form edits paced for retention, built for your channel's voice.</p></div>
+      <div class="service-card"><div class="si">02</div><h3>Shorts & Reels Editing</h3><p>Fast-cut vertical content engineered for the first three seconds.</p></div>
+      <div class="service-card"><div class="si">03</div><h3>Thumbnail Design</h3><p>High-contrast, click-driving thumbnails tailored to your niche.</p></div>
+      <div class="service-card"><div class="si">04</div><h3>Influencer Marketing</h3><p>Connect with creators for campaigns that feel native, not bought.</p></div>
+      <div class="service-card"><div class="si">05</div><h3>Editor Recruitment</h3><p>We source, vet, and place editors matched to your exact style.</p></div>
+      <div class="service-card"><div class="si">06</div><h3>Content Strategy</h3><p>Publishing cadence, format mix, and growth planning that compounds.</p></div>
+      <div class="service-card"><div class="si">07</div><h3>Brand Growth Support</h3><p>End-to-end creative support as your channel or brand scales up.</p></div>
+      <div class="service-card"><div class="si">08</div><h3>Creative Team Building</h3><p>Assemble a dedicated, reliable team without the hiring overhead.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY CHOOSE US ============ -->
+<section id="why">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Why Creatiq</span>
+      <h2>Built for creators who<br>can't afford to slow down.</h2>
+    </div>
+    <div class="why-grid reveal">
+      <div class="why-card card">
+        <div class="why-icon">🌐</div>
+        <h3>International Talent Network</h3>
+        <p>Editors and designers vetted across 20+ countries, matched to your niche and tone.</p>
+      </div>
+      <div class="why-card card">
+        <div class="why-icon">⚡</div>
+        <h3>Fast Turnaround</h3>
+        <p>Structured workflows keep projects moving without sacrificing quality.</p>
+      </div>
+      <div class="why-card card">
+        <div class="why-icon">🤝</div>
+        <h3>Dedicated Support</h3>
+        <p>A real point of contact who understands your channel, not a ticket queue.</p>
+      </div>
+      <div class="why-card card">
+        <div class="why-icon">✦</div>
+        <h3>Premium Quality Standards</h3>
+        <p>Every editor is reviewed against a consistent creative quality bar.</p>
+      </div>
+      <div class="why-card card">
+        <div class="why-icon">📈</div>
+        <h3>Scalable Creative Teams</h3>
+        <p>Start with one editor, scale to a full production team as you grow.</p>
+      </div>
+      <div class="why-card card">
+        <div class="why-icon">🌍</div>
+        <h3>Global Collaboration</h3>
+        <p>Asynchronous workflows built for clients and talent across time zones.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOUNDER ============ -->
+<section id="founder">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Founder</span>
+      <h2>Built and run by someone<br>who edits, too.</h2>
+    </div>
+    <div class="founder-card card reveal">
+      <div class="founder-avatar">BS</div>
+      <div class="founder-info">
+        <span class="eyebrow">Founder & Lead</span>
+        <h3>Bhaskar Solanki <span style="color:var(--muted); font-weight:400; font-size:1rem;">(Ben)</span></h3>
+        <div class="handle">@freakybenn on Discord</div>
+        <p class="bio">Ben founded Creatiq Media to give creators and editors a network built on real craft, not guesswork — with 2 years of hands-on experience in the content and creative services market, working directly with channels, brands, and freelance talent.</p>
+        <div class="founder-tags">
+          <span class="founder-tag">2 Years in Market</span>
+          <span class="founder-tag">Founder & Lead</span>
+          <span class="founder-tag">Creator-First</span>
+        </div>
+        <div class="founder-links">
+          <a href="https://www.instagram.com/bhsxr_" target="_blank" rel="noopener">Instagram — @bhsxr_</a>
+          <a href="https://x.com/BenX73" target="_blank" rel="noopener">X — @BenX73</a>
+          <a href="#" target="_blank" rel="noopener">Discord — freakybenn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="stats-section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">By The Numbers</span>
+      <h2>A growing network, in motion.</h2>
+    </div>
+    <div class="stats-grid reveal">
+      <div class="stat"><div class="n" data-count="100">0+</div><div class="l">Creative Professionals</div></div>
+      <div class="stat"><div class="n" data-count="20">0+</div><div class="l">Countries Reached</div></div>
+      <div class="stat"><div class="n" data-count="500">0+</div><div class="l">Projects Managed</div></div>
+      <div class="stat"><div class="n">24/7</div><div class="l">Support</div></div>
+    </div>
+    <p class="stats-note reveal">Demo statistics shown for design purposes and should be replaced with verified business data.</p>
+  </div>
+</section>
+
+<!-- ============ PORTFOLIO ============ -->
+<section id="portfolio">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Portfolio</span>
+      <h2>Real work from our<br>network of editors.</h2>
+      <p>A sample of editor portfolios and client work from across the Creatiq network. Click through to view each one.</p>
+    </div>
+    <div class="portfolio-grid reveal">
+
+      <a href="https://x.com/Matthew_Edit" target="_blank" rel="noopener" class="pf-card card">
+        <div class="pf-thumb"><span>X Portfolio — Matthew_Edit</span></div>
+        <div class="pf-body"><span class="pf-tag">YouTube / Edits</span><h3>Matthew Edit</h3><p>Editor showcase reel — view full portfolio on X.</p></div>
+      </a>
+
+      <a href="https://x.com/32Bitsxz/status/2071393124056813611?s=20" target="_blank" rel="noopener" class="pf-card card">
+        <div class="pf-thumb"><span>X Showcase — 32Bitsxz</span></div>
+        <div class="pf-body"><span class="pf-tag">Edit Showcase</span><h3>32Bitsxz</h3><p>Featured edit thread — view on X.</p></div>
+      </a>
+
+      <a href="https://www.youtube.com/@celebsgoat" target="_blank" rel="noopener" class="pf-card card">
+        <div class="pf-thumb"><span>YouTube — @celebsgoat</span></div>
+        <div class="pf-body"><span class="pf-tag">YouTube Channel</span><h3>CelebsGoat</h3><p>Long-form channel edited within our network.</p></div>
+      </a>
+
+      <a href="https://tahafx.figma.site/" target="_blank" rel="noopener" class="pf-card card">
+        <div class="pf-thumb"><span>Portfolio Site — TahaFX</span></div>
+        <div class="pf-body"><span class="pf-tag">Design / Edits</span><h3>TahaFX</h3><p>Interactive portfolio site — view full case studies.</p></div>
+      </a>
+
+      <a href="https://alex-edits.lovable.app/" target="_blank" rel="noopener" class="pf-card card">
+        <div class="pf-thumb"><span>Portfolio Site — Alex Edits</span></div>
+        <div class="pf-body"><span class="pf-tag">Video Editing</span><h3>Alex Edits</h3><p>Full editor portfolio with project breakdowns.</p></div>
+      </a>
+
+      <a href="https://khr.framer.ai/portfolio" target="_blank" rel="noopener" class="pf-card card">
+        <div class="pf-thumb"><span>Portfolio Site — KHR</span></div>
+        <div class="pf-body"><span class="pf-tag">Design / Edits</span><h3>KHR Portfolio</h3><p>Editor and design portfolio — view live site.</p></div>
+      </a>
+
+      <a href="https://strong-marigold-a6918d.netlify.app/" target="_blank" rel="noopener" class="pf-card card">
+        <div class="pf-thumb"><span>Portfolio Site — Marigold</span></div>
+        <div class="pf-body"><span class="pf-tag">Video Editing</span><h3>Marigold Edits</h3><p>Editor portfolio site — view full reel.</p></div>
+      </a>
+
+      <a href="https://drive.google.com/drive/folders/10zpOGIB8oS7YswpW09KnxYBmW9KiQPmf?usp=sharing" target="_blank" rel="noopener" class="pf-card card">
+        <div class="pf-thumb"><span>Drive Folder — Raw Work</span></div>
+        <div class="pf-body"><span class="pf-tag">Google Drive</span><h3>Project Archive 01</h3><p>Full-resolution project files and exports.</p></div>
+      </a>
+
+      <a href="https://drive.google.com/drive/folders/11s8UL4N6IlbaM8xXVBWwUrdiaS936vwT?usp=drive_link" target="_blank" rel="noopener" class="pf-card card">
+        <div class="pf-thumb"><span>Drive Folder — Raw Work</span></div>
+        <div class="pf-body"><span class="pf-tag">Google Drive</span><h3>Project Archive 02</h3><p>Full-resolution project files and exports.</p></div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ IRL CLIENTS ============ -->
+<section id="irl-clients">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Clients</span>
+      <h2>Creators and brands<br>we've worked with.</h2>
+      <p>Placeholder client tiles — swap in real client logos or photos (with permission) before launch.</p>
+    </div>
+    <div class="clients-grid reveal">
+      <div class="client-tile card"><div class="client-avatar">C1</div><div class="cn">Client 01</div><div class="ct">YouTube</div></div>
+      <div class="client-tile card"><div class="client-avatar">C2</div><div class="cn">Client 02</div><div class="ct">Gaming</div></div>
+      <div class="client-tile card"><div class="client-avatar">C3</div><div class="cn">Client 03</div><div class="ct">Shorts</div></div>
+      <div class="client-tile card"><div class="client-avatar">C4</div><div class="cn">Client 04</div><div class="ct">Business</div></div>
+      <div class="client-tile card"><div class="client-avatar">C5</div><div class="cn">Client 05</div><div class="ct">Documentary</div></div>
+      <div class="client-tile card"><div class="client-avatar">C6</div><div class="cn">Client 06</div><div class="ct">Brand</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section id="testimonials">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Testimonials</span>
+      <h2>What people say —<br>example format.</h2>
+      <p>These are sample testimonials illustrating layout and tone. Replace with genuine, verified client feedback before launch.</p>
+    </div>
+    <div class="test-grid reveal">
+      <div class="test-card card">
+        <span class="test-label">Sample Testimonial</span>
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Working with the Creatiq network streamlined our entire upload schedule. Placeholder quote for layout purposes."</p>
+        <div class="test-who"><div class="avatar">J</div><div><div class="nm">J. Avery</div><div class="rl">Channel Owner — Example</div></div></div>
+      </div>
+      <div class="test-card card">
+        <span class="test-label">Sample Testimonial</span>
+        <div class="stars">★★★★★</div>
+        <p class="quote">"The editor matched to us understood our pacing immediately. Placeholder quote for layout purposes."</p>
+        <div class="test-who"><div class="avatar">M</div><div><div class="nm">M. Chen</div><div class="rl">Brand Manager — Example</div></div></div>
+      </div>
+      <div class="test-card card">
+        <span class="test-label">Sample Testimonial</span>
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Applying as an editor was simple and the support team was responsive. Placeholder quote for layout purposes."</p>
+        <div class="test-who"><div class="avatar">R</div><div><div class="nm">R. Patel</div><div class="rl">Freelance Editor — Example</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EDITOR APPLICATION ============ -->
+<!-- ============ CLIENT + EDITOR FORMS ============ -->
+<section id="apply">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Get Started</span>
+      <h2>Two ways into the network.</h2>
+      <p>Apply as a creative professional, or tell us about your brand and project needs.</p>
+    </div>
+
+    <div class="forms-wrap reveal">
+
+      <!-- Editor Application -->
+      <form class="form-card card" id="editorForm" novalidate>
+        <span class="eyebrow" id="editors">Editors</span>
+        <h3>Apply as an Editor</h3>
+        <p class="desc">Join the Creatiq talent network. We review every application individually.</p>
+
+        <div class="field"><label>Full Name</label><input type="text" placeholder="Your full name" required></div>
+        <div class="row-2">
+          <div class="field"><label>Country</label><input type="text" placeholder="Country of residence" required></div>
+          <div class="field"><label>Age</label><input type="number" min="16" max="99" placeholder="Age" required></div>
+        </div>
+        <div class="field"><label>Editing Experience</label>
+          <select required>
+            <option value="">Select experience level</option>
+            <option>Under 1 year</option>
+            <option>1–2 years</option>
+            <option>3–5 years</option>
+            <option>5+ years</option>
+          </select>
+        </div>
+        <div class="field"><label>Portfolio Link</label><input type="url" placeholder="https://your-portfolio.com" required></div>
+        <div class="row-2">
+          <div class="field"><label>Primary Editing Software</label>
+            <select required>
+              <option value="">Select software</option>
+              <option>Adobe Premiere Pro</option>
+              <option>DaVinci Resolve</option>
+              <option>Final Cut Pro</option>
+              <option>After Effects</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field"><label>Discord Username</label><input type="text" placeholder="username#0000" required></div>
+        </div>
+        <div class="field"><label>Availability</label>
+          <select required>
+            <option value="">Select availability</option>
+            <option>Full-time</option>
+            <option>Part-time</option>
+            <option>Project-based</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-gold">Submit Application</button>
+        <div class="form-success" id="editorSuccess">✓ Application received — this is a demo form with no live backend connected.</div>
+      </form>
+
+      <!-- Client Application -->
+      <form class="form-card card" id="clientForm" novalidate>
+        <span class="eyebrow" id="clients">Brands</span>
+        <h3>Hire an Editor</h3>
+        <p class="desc">Tell us about your channel or brand and we'll match you with the right talent.</p>
+
+        <div class="row-2">
+          <div class="field"><label>Name</label><input type="text" placeholder="Your name" required></div>
+          <div class="field"><label>Brand / Channel Name</label><input type="text" placeholder="Brand or channel" required></div>
+        </div>
+        <div class="field"><label>Country</label><input type="text" placeholder="Country" required></div>
+        <div class="field"><label>Project Type</label>
+          <select required>
+            <option value="">Select project type</option>
+            <option>YouTube Long-Form</option>
+            <option>Shorts & Reels</option>
+            <option>Thumbnail Design</option>
+            <option>Full Channel Management</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="row-2">
+          <div class="field"><label>Monthly Content Volume</label>
+            <select required>
+              <option value="">Select volume</option>
+              <option>1–5 videos</option>
+              <option>6–15 videos</option>
+              <option>16–30 videos</option>
+              <option>30+ videos</option>
+            </select>
+          </div>
+          <div class="field"><label>Budget Range</label>
+            <select required>
+              <option value="">Select budget</option>
+              <option>Under $500/mo</option>
+              <option>$500–$1,500/mo</option>
+              <option>$1,500–$5,000/mo</option>
+              <option>$5,000+/mo</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label>Preferred Contact Method</label>
+          <select required>
+            <option value="">Select method</option>
+            <option>Email</option>
+            <option>Discord</option>
+            <option>WhatsApp</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-gold">Submit Request</button>
+        <div class="form-success" id="clientSuccess">✓ Request received — this is a demo form with no live backend connected.</div>
+      </form>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ GLOBAL NETWORK ============ -->
+<section id="network">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Global Reach</span>
+      <h2>One network, no borders.</h2>
+    </div>
+    <div class="network-grid reveal">
+      <div class="network-card card"><div class="n">◆</div><div class="t">Domestic Clients</div><div class="d">Brands and creators based locally</div></div>
+      <div class="network-card card"><div class="n">◆</div><div class="t">International Clients</div><div class="d">Brands across 20+ countries</div></div>
+      <div class="network-card card"><div class="n">◆</div><div class="t">Remote Collaboration</div><div class="d">Async workflows, zero friction</div></div>
+      <div class="network-card card"><div class="n">◆</div><div class="t">Worldwide Talent</div><div class="d">Editors sourced and vetted globally</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT / SOCIAL ============ -->
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Connect</span>
+      <h2>Find us across the network.</h2>
+      <p>Placeholder links — replace with live profiles before launch.</p>
+    </div>
+    <div class="social-grid reveal">
+      <a href="https://www.instagram.com/bhsxr_" target="_blank" rel="noopener" class="social-card card"><div class="social-icon">IG</div><div><div class="sn">Instagram</div><div class="sh">@bhsxr_</div></div></a>
+      <a href="https://x.com/BenX73" target="_blank" rel="noopener" class="social-card card"><div class="social-icon">X</div><div><div class="sn">X</div><div class="sh">@BenX73</div></div></a>
+      <a href="#" class="social-card card"><div class="social-icon">DC</div><div><div class="sn">Discord</div><div class="sh">freakybenn</div></div></a>
+      <a href="#" class="social-card card"><div class="social-icon">YT</div><div><div class="sn">YouTube</div><div class="sh">/CreatiqMedia</div></div></a>
+      <a href="#" class="social-card card"><div class="social-icon">FB</div><div><div class="sn">Facebook</div><div class="sh">/CreatiqMedia</div></div></a>
+      <a href="#" class="social-card card"><div class="social-icon">TW</div><div><div class="sn">Twitch</div><div class="sh">/creatiqmedia</div></div></a>
+      <a href="#" class="social-card card"><div class="social-icon">FV</div><div><div class="sn">Fiverr</div><div class="sh">@creatiqmedia</div></div></a>
+      <a href="#" class="social-card card"><div class="social-icon">FL</div><div><div class="sn">Freelancer</div><div class="sh">/creatiqmedia</div></div></a>
+      <a href="#" class="social-card card"><div class="social-icon">IN</div><div><div class="sn">LinkedIn</div><div class="sh">/company/creatiq-media</div></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2>Common questions.</h2>
+    </div>
+    <div class="reveal" style="max-width:760px;">
+      <div class="faq-item">
+        <div class="faq-q"><span>How does Creatiq Media work?</span><span class="plus">+</span></div>
+        <div class="faq-a"><p>We connect creators and brands with vetted editors, designers, and creative talent from our global network, matching projects based on style, niche, and availability.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>How do I hire an editor?</span><span class="plus">+</span></div>
+        <div class="faq-a"><p>Submit the client form above with your project details. Our team reviews each request and matches you with available talent suited to your content.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>How do I apply as an editor?</span><span class="plus">+</span></div>
+        <div class="faq-a"><p>Submit the editor application above with your portfolio and experience. Applications are reviewed individually before onboarding.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>Do you work internationally?</span><span class="plus">+</span></div>
+        <div class="faq-a"><p>Yes. Our network spans multiple countries and supports remote, asynchronous collaboration across time zones.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>What content niches do you support?</span><span class="plus">+</span></div>
+        <div class="faq-a"><p>We support YouTube long-form, Shorts and Reels, gaming, documentary, and business content, among others.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA BANNER ============ -->
+<section>
+  <div class="wrap">
+    <div class="cta-banner reveal">
+      <span class="eyebrow">Ready When You Are</span>
+      <h2 style="margin-top:14px;">Scale your content.<br>Build your brand.</h2>
+      <p>Whether you're hiring or applying, the next step takes two minutes.</p>
+      <div class="cta-actions">
+        <a href="#clients" class="btn btn-gold">Hire an Editor</a>
+        <a href="#editors" class="btn btn-ghost">Apply as an Editor</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#top" class="logo"><span class="mark"></span>Creatiq Media</a>
+        <p>Connecting creators with elite creative talent — a professional network built for modern content.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#services">Services</a>
+          <a href="#portfolio">Portfolio</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="footer-col">
+          <h4>Network</h4>
+          <a href="#editors">Apply as Editor</a>
+          <a href="#clients">Hire an Editor</a>
+          <a href="#network">Global Network</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Creatiq Media. All rights reserved.</p>
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/bhsxr_" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+        <a href="https://x.com/BenX73" target="_blank" rel="noopener" aria-label="X">X</a>
+        <a href="#" aria-label="Discord">DC</a>
+        <a href="#" aria-label="YouTube">YT</a>
+        <a href="#" aria-label="LinkedIn">IN</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="Scroll to top">↑</button>
+
+<script>
+  // header scroll state
+  const header = document.getElementById('siteHeader');
+  const toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    header.classList.toggle('scrolled', y > 40);
+    toTop.classList.toggle('show', y > 600);
+  });
+  toTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+  // reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.12});
+  revealEls.forEach(el => io.observe(el));
+
+  // count-up stats
+  const stats = document.querySelectorAll('.stat .n[data-count]');
+  const statIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        const el = entry.target;
+        const target = parseInt(el.dataset.count, 10);
+        const dur = 1400;
+        const start = performance.now();
+        function tick(now){
+          const p = Math.min((now - start) / dur, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.floor(eased * target) + '+';
+          if(p < 1) requestAnimationFrame(tick);
+          else el.textContent = target + '+';
+        }
+        requestAnimationFrame(tick);
+        statIO.unobserve(el);
+      }
+    });
+  }, {threshold:0.5});
+  stats.forEach(el => statIO.observe(el));
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(o => {
+        o.classList.remove('open');
+        o.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // mobile menu (simple toggle of nav-links as overlay)
+  const burger = document.getElementById('burger');
+  burger.addEventListener('click', () => {
+    const links = document.querySelector('.nav-links');
+    const isShown = links.style.display === 'flex';
+    links.style.cssText = isShown
+      ? ''
+      : `display:flex; position:fixed; top:64px; left:0; right:0; background:rgba(8,9,10,0.97); backdrop-filter:blur(16px); flex-direction:column; padding:24px 28px; gap:20px; border-bottom:1px solid var(--line); font-size:1rem;`;
+  });
+
+  // demo form submissions (no backend)
+  function handleDemoForm(formId, successId){
+    const form = document.getElementById(formId);
+    const success = document.getElementById(successId);
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      success.classList.add('show');
+      setTimeout(() => success.classList.remove('show'), 6000);
+    });
+  }
+  handleDemoForm('editorForm', 'editorSuccess');
+  handleDemoForm('clientForm', 'clientSuccess');
+</script>
+
+</body>
+</html>
